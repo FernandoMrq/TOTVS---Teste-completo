@@ -1,0 +1,48 @@
+<section class="panel">
+  <header class="panel__header">
+    <h1>Products</h1>
+    <button type="button" class="ghost" (click)="loadProducts()" [disabled]="loading()">Refresh</button>
+  </header>
+
+  @if (loading()) {
+    <p class="muted">Loading…</p>
+  } @else if (error(); as message) {
+    <p class="error">{{ message }}</p>
+  } @else if (products().length === 0) {
+    <p class="muted">No products yet. Create one to get started.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Description</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of products(); track p.id) {
+            <tr>
+              <td>{{ p.name }}</td>
+              <td>{{ p.price | number: '1.2-2' }}</td>
+              <td class="desc">{{ p.description || '—' }}</td>
+              <td class="actions">
+                <a [routerLink]="['/products', p.id, 'edit']">Edit</a>
+                <button type="button" class="link danger" (click)="requestDelete(p.id, p.name)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<app-confirm-dialog
+  [visible]="confirmVisible()"
+  [title]="confirmTitle()"
+  [message]="confirmMessage()"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+/>

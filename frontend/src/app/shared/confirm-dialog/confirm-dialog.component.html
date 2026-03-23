@@ -1,0 +1,25 @@
+@if (visible) {
+  <div
+    class="confirm-overlay"
+    data-backdrop
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+    (click)="onBackdropClick($event)"
+    (keydown)="onKeydown($event)"
+    tabindex="-1"
+  >
+    <div
+      class="confirm-dialog"
+      role="document"
+      (keydown)="onKeydown($event)"
+    >
+      <h2 id="confirm-title" class="confirm-title">{{ title }}</h2>
+      <p class="confirm-message">{{ message }}</p>
+      <div class="confirm-actions">
+        <button type="button" class="ghost" (click)="onCancel()">Cancel</button>
+        <button type="button" class="danger" (click)="onConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+}

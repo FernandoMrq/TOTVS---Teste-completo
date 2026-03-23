@@ -1,0 +1,49 @@
+<section class="panel panel--narrow">
+  <header class="panel__header panel__header--baseline">
+    <h1>{{ title }}</h1>
+    <a routerLink="/products" class="back">Back to list</a>
+  </header>
+
+  @if (loadError(); as err) {
+    <p class="error">{{ err }}</p>
+  } @else if (loading()) {
+    <p class="muted">Loading…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" autocomplete="off" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <span class="hint error">Name is required (max 200 characters).</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="price">Price</label>
+        <input id="price" type="number" step="0.01" min="0" formControlName="price" />
+        @if (form.controls.price.touched && form.controls.price.invalid) {
+          <span class="hint error">Enter a valid non-negative price.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+        @if (form.controls.description.touched && form.controls.description.invalid) {
+          <span class="hint error">Max 2000 characters.</span>
+        }
+        <span class="hint">Optional details about the product.</span>
+      </div>
+
+      @if (submitError(); as se) {
+        <p class="error">{{ se }}</p>
+      }
+
+      <div class="actions">
+        <button type="submit" class="primary" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>
